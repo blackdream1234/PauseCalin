@@ -1,21 +1,221 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  --font-sans: var(--font-nunito), ui-sans-serif, system-ui;
+  --font-serif: var(--font-playfair), Georgia, ui-serif;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  /* ===== Color Palette ===== */
+  /* Cream backgrounds */
+  --color-cream-50: #FFFCF7;
+  --color-cream: #FFF8EF;
+  --color-cream-200: #FFF1DF;
+
+  /* Beige */
+  --color-beige-100: #FAF3EA;
+  --color-beige: #F6EBDD;
+  --color-beige-300: #EDD9C5;
+
+  /* Peach accent */
+  --color-peach-100: #FCEBD6;
+  --color-peach-200: #F8CFA3;
+  --color-peach: #F4A261;
+  --color-peach-400: #E08530;
+
+  /* Coral */
+  --color-coral-100: #F9DDD6;
+  --color-coral-200: #F0A999;
+  --color-coral: #E76F51;
+  --color-coral-400: #D4543A;
+
+  /* Sage green */
+  --color-sage-100: #DDEFE3;
+  --color-sage-200: #C2DFC9;
+  --color-sage: #8FB996;
+  --color-sage-400: #6EA178;
+
+  /* Mint */
+  --color-mint-100: #EDF7F1;
+  --color-mint: #DDEFE3;
+  --color-mint-300: #BDE0C8;
+
+  /* Warm brown text */
+  --color-brown-100: #6F6258;
+  --color-brown-200: #5A4A3A;
+  --color-brown: #3A2A1A;
+  --color-brown-300: #2A1A0A;
+
+  /* Backwards compat aliases */
+  --color-charcoal: #3A2A1A;
+  --color-charcoal-100: #6F6258;
+  --color-charcoal-200: #3A2A1A;
+  --color-charcoal-300: #2A1A0A;
+  --color-vanilla: #FFF8EF;
+  --color-vanilla-50: #FFFFFF;
+  --color-vanilla-100: #FFF8EF;
+  --color-vanilla-200: #FFF1DF;
+  --color-oatmeal: #F6EBDD;
+  --color-oatmeal-100: #FAF3EA;
+  --color-oatmeal-200: #F6EBDD;
+  --color-oatmeal-300: #EDD9C5;
+  --color-rose: #E76F51;
+  --color-rose-100: #F9DDD6;
+  --color-rose-200: #F0A999;
+  --color-rose-300: #E76F51;
+
+  /* Shadows */
+  --shadow-warm: 0 4px 20px -4px rgba(58, 42, 26, 0.08);
+  --shadow-warm-lg: 0 8px 32px -6px rgba(58, 42, 26, 0.12);
+  --shadow-warm-xl: 0 16px 48px -8px rgba(58, 42, 26, 0.15);
+  --shadow-card: 0 2px 12px -2px rgba(58, 42, 26, 0.06);
+  --shadow-card-hover: 0 8px 28px -4px rgba(58, 42, 26, 0.12);
+
+  /* Animations */
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-fade-in-up: fadeInUp 0.6s ease-out forwards;
+  --animate-fade-in: fadeIn 0.6s ease-out forwards;
+  --animate-breathe: breathe 4s ease-in-out infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  @keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(24px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+  @keyframes breathe {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.015); }
   }
 }
 
+/* ===== Base Styles ===== */
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #FFF8EF;
+  color: #3A2A1A;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ===== Selection ===== */
+::selection {
+  background-color: #F4A261;
+  color: #3A2A1A;
+}
+
+/* ===== Scrollbar ===== */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #EDD9C5;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #F4A261;
+}
+
+/* ===== Warm Card ===== */
+.warm-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(246, 235, 221, 0.8);
+  border-radius: 1.5rem;
+  box-shadow: 0 2px 12px -2px rgba(58, 42, 26, 0.06);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+}
+
+.warm-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px -6px rgba(58, 42, 26, 0.14);
+}
+
+/* ===== Glass utilities (kept for dashboard compat) ===== */
+.glass-panel {
+  background: rgba(255, 248, 239, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(246, 235, 221, 0.6);
+  box-shadow: 0 4px 20px -4px rgba(58, 42, 26, 0.08);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(246, 235, 221, 0.5);
+  box-shadow: 0 2px 12px -2px rgba(58, 42, 26, 0.06);
+  border-radius: 1.5rem;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 28px -4px rgba(58, 42, 26, 0.12);
+}
+
+/* ===== Swiper Overrides ===== */
+.swiper-button-next,
+.swiper-button-prev {
+  color: #F4A261 !important;
+  background: rgba(255, 255, 255, 0.92) !important;
+  width: 44px !important;
+  height: 44px !important;
+  border-radius: 50% !important;
+  box-shadow: 0 2px 8px rgba(58, 42, 26, 0.1) !important;
+}
+
+.swiper-button-next::after,
+.swiper-button-prev::after {
+  font-size: 18px !important;
+  font-weight: bold !important;
+}
+
+.swiper-pagination-bullet {
+  background: #F4A261 !important;
+  opacity: 0.3 !important;
+}
+
+.swiper-pagination-bullet-active {
+  opacity: 1 !important;
+  background: #F4A261 !important;
+}
+
+/* ===== Focus States ===== */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #F4A261;
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #F4A261;
+  outline-offset: 0;
+}
+
+/* ===== Reduced Motion ===== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

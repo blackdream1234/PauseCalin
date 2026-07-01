@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//home/mrblackdream/Documents/Obsidian Vault/second_brain_skills_pack/obsidian-vault/**)",
+      "Read(//home/mrblackdream/Documents/Obsidian Vault/.obsidian/**)"
+    ]
+  }
+}
